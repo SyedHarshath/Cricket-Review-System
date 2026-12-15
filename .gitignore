@@ -1,3 +1,6 @@
 __pycache__/
 crs-env/
 cricket_data/
+smat-2026/
+top_run_scorers.json
+top_wicket_takers.json

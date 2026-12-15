@@ -23,7 +23,7 @@ def build_prompt(query, data):
     prompt = f"Answer the following query using the relevant data i have provided you \n{query} \n{data}"
     return prompt
 
-data = retriever("bowlers.txt")
+data = retriever("cricket_data/bowlers.txt")
 
 prompt = build_prompt(query=query, data=data)
 
