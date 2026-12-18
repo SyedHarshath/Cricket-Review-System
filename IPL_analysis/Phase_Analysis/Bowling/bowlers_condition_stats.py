@@ -24,6 +24,7 @@ for name,df in tables_dict.items():
     df['runs_saved'] = df['runs_saved'].astype("string").str.replace("+","",regex=False).str.replace("−","-",regex=False).astype(float)
 
     records = df.to_dict("records")
+    
     INSERT_QUERY = text(f"""
     INSERT INTO {name}
     (player, bowling_style, team, balls, runs, econ, wkts, dot_percent, boundary_percent, runs_saved)
