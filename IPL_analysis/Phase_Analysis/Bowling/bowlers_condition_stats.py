@@ -20,8 +20,8 @@ for name,df in tables_dict.items():
     )
     df.columns = df.columns.str.lower()
     for col in percent_col:
-        df[col] = (df[col].str.replace("%","",regex=False).astype(float))
-    df['runs_saved'] = df['runs_saved'].astype("string").str.replace("+","",regex=False).str.replace("−","-").astype(float)
+        df[col] = (df[col].astype("string").str.replace("%","",regex=False).astype(float))
+    df['runs_saved'] = df['runs_saved'].astype("string").str.replace("+","",regex=False).str.replace("−","-",regex=False).astype(float)
 
     records = df.to_dict("records")
     INSERT_QUERY = text(f"""
