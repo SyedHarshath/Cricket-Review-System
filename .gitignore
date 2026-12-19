@@ -9,3 +9,5 @@ top_wicket_takers.json
 smat-2026-stats/
 IPL-stats-2024-2026/
 .vscode/
+IPL_analysis/Phase_Analysis/__pycache__
+config/__pycache__
