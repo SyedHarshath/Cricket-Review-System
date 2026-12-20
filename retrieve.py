@@ -22,14 +22,14 @@ def read_dataframe(dataset_path):
 def bm25search(query, corpus):
     """Implementation of BM25search for Retrieval"""
 
-    bm25_retriever = bm25s.BM25(corpus=corpus)
-    tokenized_data = bm25s.tokenize(corpus)
-    tokenized_query = bm25s.tokenize(query)
-    bm25_retriever.index(tokenized_data)
+    BM25_RETRIEVER = bm25s.BM25(corpus=corpus)
+    TOKENIZED_DATA = bm25s.tokenize(corpus)
+    TOKENIZED_QUERY = bm25s.tokenize(query)
+    BM25_RETRIEVER.index(TOKENIZED_DATA)
 
     retrieval_result = []
 
-    results, scores = bm25_retriever.retrieve(tokenized_query, k=3)
+    results, scores = BM25_RETRIEVER.retrieve(TOKENIZED_QUERY, k=3)
     for doc in results[0]:
         retrieval_result.append(f"Document retrieved {corpus.index(doc)}: {doc}")
 
