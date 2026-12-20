@@ -12,3 +12,4 @@ IPL-stats-2024-2026/
 IPL_analysis/Phase_Analysis/__pycache__
 config/__pycache__
 sample_data.py
+Vector_Database/

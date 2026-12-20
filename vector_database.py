@@ -1,24 +1,26 @@
-import weaviate
-from weaviate.classes.config import Configure
 import os
-from sample_data import data_objects
+from sample_data import data_objects, metadata
 from dotenv import load_dotenv
+import chromadb
+from pathlib import Path
 
 load_dotenv()
 
-WEAVIATE_URL = os.getenv("WEAVIATE_URL")
-WEAVIATE_API_KEY = os.getenv("WEAVIATE_API_KEY")
+client = chromadb.PersistentClient(
+    path=Path('Vector_Database/crs_vector_db')
+)
 
-with weaviate.connect_to_weaviate_cloud(
-    cluster_url=WEAVIATE_URL,
-    auth_credentials=WEAVIATE_API_KEY,
-) as client:
-    venues = client.collections.create(
-        name='Venue',
-        vector_config=Configure.Vectors.text2vec_weaviate() # Configure Weaviate Embeddings vectorizer
-    )
+venues = client.get_or_create_collection(
+    name="Venues"
+)
 
-    venues = client.collections.use("Venue")
-    venues.data.ingest(data_objects)
+print("ChromaDB Initialized")
 
-    print(f"Imported and vectorized {len(venues)} into the Weaviate Vector Database")
+venues.add(
+    ids=['id1','id2','id3'],
+    documents=[str(data_objects[0]),str(data_objects[1]),str(data_objects[2])],
+    metadatas=[metadata[0], metadata[1], metadata[2]]
+)
+
+
+print("Venues data added to the ChromaDB successfully.")
