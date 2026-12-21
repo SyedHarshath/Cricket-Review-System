@@ -1,26 +1,25 @@
 import os
-from sample_data import data_objects, metadata
 from dotenv import load_dotenv
-import chromadb
-from pathlib import Path
+from sentence_transformers import SentenceTransformer
+import json
+import psycopg
+from sqlalchemy import event, text
+from config.database import engine
+from pgvector.psycopg2 import register_vector
 
 load_dotenv()
 
-client = chromadb.PersistentClient(
-    path=Path('Vector_Database/crs_vector_db')
-)
+hf_token = os.getenv("HUGGING_FACE_TOKEN")
 
-venues = client.get_or_create_collection(
-    name="Venues"
-)
+@event.listens_for(engine, "connect")
+def connect(dbapi_connection, connection_record):
+    print(connection_record)
+    register_vector(dbapi_connection)
+    
+# model = SentenceTransformer("all-miniLM-L6-v2")
 
-print("ChromaDB Initialized")
-
-venues.add(
-    ids=['id1','id2','id3'],
-    documents=[str(data_objects[0]),str(data_objects[1]),str(data_objects[2])],
-    metadatas=[metadata[0], metadata[1], metadata[2]]
-)
-
-
-print("Venues data added to the ChromaDB successfully.")
+with engine.begin() as conn:
+    rows = conn.execute(text("""
+    SELECT * FROM crs_batters
+""")).fetchall()
+    print(rows)
