@@ -1,7 +1,9 @@
 from pathlib import Path
 from read_data import read_pdf_data
 
-dataset_path = Path("MCC-Laws/Laws-of-Cricket-2017-Code-4th-Edition-(2026).pdf")
+# dataset_path = Path("MCC-Laws/Laws-of-Cricket-2017-Code-4th-Edition-(2026).pdf")
+
+dataset_path = Path("MCC-Laws/sample.pdf")
 
 pages = read_pdf_data(dataset_path=dataset_path)
 
@@ -33,4 +35,4 @@ def fixed_size_chunking_with_overlap(text: str, chunk_size: int, overlap_fractio
 for i in range(len(pages)):
     pages_chunk.append(fixed_size_chunking_with_overlap(pages[i], 50, 0.2))
 
-print(pages_chunk)
+# print(pages_chunk)
