@@ -13,10 +13,10 @@ corpus = [chunk for page in pages_chunk for chunk in page]
 
 
 query = "How many umpires will be appointed for a Cricket match?"
-results, scores = bm25_retriever(corpus, query)
+# results, scores = bm25_retriever(corpus, query)
 
-# for i in corpus:
-#     print(i)
-#     print("\n\n")
+for i in corpus:
+    print(i)
+    print("\n\n")
 
-print(results, scores)
+# print(results, scores)
