@@ -7,8 +7,6 @@ dataset_path = Path("MCC-Laws/sample.pdf")
 
 pages = read_pdf_data(dataset_path=dataset_path)
 
-pages_chunk = []
-
 def fixed_size_chunking(text: str, chunk_size: int):
     chunks = []
     text_words = text.split()
@@ -31,8 +29,9 @@ def fixed_size_chunking_with_overlap(text: str, chunk_size: int, overlap_fractio
 
     return chunks
         
-
-for i in range(len(pages)):
-    pages_chunk.append(fixed_size_chunking_with_overlap(pages[i], 50, 0.2))
-
+def chunking_of_pages(pages):
+    pages_chunk = []
+    for i in range(len(pages)):
+        pages_chunk.append(fixed_size_chunking_with_overlap(pages[i], 50, 0.2))
+    return pages_chunk
 # print(pages_chunk)
