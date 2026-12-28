@@ -34,10 +34,8 @@ def mixed_chunking(text: str) -> list:
         new_chunks.append(chunk_buffer)
     return new_chunks
         
-
 def chunking_of_pages(pages: list) -> list:
     pages_chunk = []
     for i in range(len(pages)):
-        pages_chunk.append(fixed_size_chunking_with_overlap(pages[i], 100, 0.3))
-        # pages_chunk.append(mixed_chunking(pages[i]))
+        pages_chunk.append(fixed_size_chunking_with_overlap(pages[i], 50, 0.20))
     return pages_chunk

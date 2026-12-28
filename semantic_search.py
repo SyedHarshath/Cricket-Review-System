@@ -20,16 +20,17 @@ def semantic_search_retriever(corpus: list, metadata: list, query: str, top_k: i
         scores.squeeze(0),
         k=min(top_k, len(corpus))
     )
-    semantic_retriever_results = {}
+    retriever_results = []
 
     for rank, (score, index) in enumerate(
         zip(top_scores, top_indices), start=1
     ):
         result = metadata[index.item()]
-        semantic_retriever_results['rank'] = rank
-        semantic_retriever_results['score'] = round(score.item(),4)
-        semantic_retriever_results['page'] = result['page']
-        semantic_retriever_results['chunk_id'] = result['chunk_id']
-        semantic_retriever_results['content'] = result['content']
-
-    return semantic_retriever_results
+        retriever_results.append({
+            'rank': rank,
+            'score': round(score.item(), 4),
+            'page': result['page'],
+            'chunk_id': result['chunk_id'],
+            'content': result['content']
+        })
+    return retriever_results
