@@ -29,4 +29,4 @@ semantic_chunks_index = [result.get('chunk_id') for result in semantic_search_re
 # print(semantic_chunks_index)
 
 ## Flatten the bm25 results
-print([x for result in bm25_results for x in result])
+bm25_chunks_index = [int(x) for result in bm25_results for x in result]
