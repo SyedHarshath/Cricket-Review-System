@@ -1,3 +1,5 @@
 MCC-Laws/
 crs-env/
 __pycache__/
+vector_database/
+models/

@@ -1,10 +1,13 @@
 from pathlib import Path
 from sentence_transformers import SentenceTransformer, util
 import torch
+import os
+
+os.environ['HF_HUB_OFFLINE'] = "1"
 
 def semantic_search_retriever(corpus: list, metadata: list, query: str, top_k: int):
 
-    model = SentenceTransformer("all-miniLM-L6-v2")
+    model = SentenceTransformer("all-miniLM-L6-v2", local_files_only=True)
     embedded_corpus = model.encode(
         corpus,
         convert_to_tensor=True,
