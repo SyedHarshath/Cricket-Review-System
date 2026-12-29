@@ -1,14 +1,9 @@
-from pathlib import Path
-from corpus import corpus_metadata
 from semantic_search import semantic_search_retriever
 from bm25_search import bm25_retriever
 from query_results import results_retrieval
 from rrf import reciprocal_rank_fusion
 
-def hybrid_search_results(dataset_path: Path) -> list:
-
-    corpus, metadata = corpus_metadata(dataset_path=dataset_path)
-    query = "How many players will play in each team?"
+def hybrid_search_results(corpus: list, metadata: list, query: str) -> list:
 
     bm25_results, bm25_scores = bm25_retriever(corpus=corpus, query=query)
     semantic_search_results = semantic_search_retriever(corpus=corpus, metadata=metadata, query=query, top_k=3)
