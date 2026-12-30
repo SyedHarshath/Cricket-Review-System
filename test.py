@@ -8,11 +8,21 @@ dataset_path = Path("MCC-Laws/sample.pdf")
 
 reader = PdfReader(dataset_path)
 
-pages = ""
+law = ""
+laws = []
 
-for i in range(len(reader.pages)):
-    pages += reader.pages[i].extract_text()
 
-result = pattern.search("2.1 Appointment and attendance")
-
-print(result.group() if result is not None else "No match")
+for page_number, page in enumerate(reader.pages):
+    text = page.extract_text()
+    if text:
+        for line in text.splitlines():
+            print(line)
+            print("----------")
+            result = pattern.search(line)
+            if result is not None:
+                # print(f"Match:{result.group()}")
+                law_number = result.group()
+                law += line
+                
+    
+print()
