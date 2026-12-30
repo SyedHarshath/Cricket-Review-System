@@ -5,7 +5,7 @@ import torch
 os.environ['HF_HUB_OFFLINE'] = "1"
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-def embedding_corpus(corpus: list) -> torch.Tensor:
+def embedding_corpus(corpus: list) -> list:
     embedded_corpus = model.encode(
         corpus,
         convert_to_tensor=True,
@@ -14,7 +14,7 @@ def embedding_corpus(corpus: list) -> torch.Tensor:
     )
     return embedded_corpus.tolist()
 
-def embedding_query(query: str):
+def embedding_query(query: str) -> list:
     embedded_query = model.encode(
         query,
         # convert_to_tensor=True,
