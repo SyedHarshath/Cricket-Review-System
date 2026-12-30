@@ -9,14 +9,15 @@ corpus, metadata = corpus_metadata(dataset_path=dataset_path)
 
 def collection_creation(path: Path, name: str) -> chromadb.Collection:
     client = chromadb.PersistentClient(path=path)
-    collection = client.create_collection(name=name, embedding_function=None)
+    collection = client.get_or_create_collection(name=name, embedding_function=None)
     return collection
 
 def adding_data(collection: chromadb.Collection, corpus: list, metadata: dict):
     for idx, data in enumerate(metadata):
         collection.add(
             ids=[f"id{idx}"],
-            documents=corpus[idx],
+            documents=[data['content']],
+            embeddings=[corpus[idx]],
             metadatas=[{'page': data['page'], 'chunk': data['chunk_id']}]
     )
     return collection
