@@ -1,12 +1,18 @@
 from hybrid_search import hybrid_search_results
 from pathlib import Path
-from corpus import corpus_metadata
+import chromadb
+from database import collection_creation
 
-dataset_path = Path("MCC-Laws/Laws-of-Cricket-2017-Code-4th-Edition-(2026).pdf")
+collection = collection_creation(path=Path("vector_database"), name="MCC-Laws")
 
-corpus, metadata = corpus_metadata(dataset_path=dataset_path)
-    
-query = "How many players will play in each team?"
+collection.peek()
+
+result = collection.get()
+
+corpus = result['documents']
+metadata = result['metadatas']
+
+query = "What is the exact length of a cricket pitch between the two sets of stumps?"
 retrieval_results = hybrid_search_results(corpus=corpus, metadata=metadata, query=query)
 
 print(retrieval_results)

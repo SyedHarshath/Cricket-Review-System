@@ -6,6 +6,6 @@ def reciprocal_rank_fusion(bm25_results: list, semantic_search_results: list, to
                 rrf_scores[item] = 0
             rrf_scores[item] += 1/(K+rank)
     sorted_items = sorted(rrf_scores, key=rrf_scores.get, reverse=True)
-    top_k_indices = [int(x) for x in sorted_items[:top_k]]
+    top_k_indices = [int(x) for x in sorted_items[:top_k] if x is not None]
 
     return top_k_indices

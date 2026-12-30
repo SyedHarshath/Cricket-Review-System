@@ -1,7 +1,7 @@
 import chromadb
 from pathlib import Path
 from corpus import corpus_metadata
-import embedding
+# import embedding
 
 dataset_path = Path("MCC-Laws/Laws-of-Cricket-2017-Code-4th-Edition-(2026).pdf")
 
@@ -22,6 +22,7 @@ def adding_data(collection: chromadb.Collection, corpus: list, metadata: dict):
     )
     return collection
 
-embedded_corpus = embedding.embedding_corpus(corpus=corpus)
-collection = collection_creation(Path("vector_database"), name="MCC-Laws")
-collection = adding_data(collection, embedded_corpus, metadata)
+
+# embedded_corpus = embedding.embedding_corpus(corpus=corpus)
+# collection = collection_creation(Path("vector_database"), name="MCC-Laws")
+# collection = adding_data(collection, embedded_corpus, metadata)
