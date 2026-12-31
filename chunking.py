@@ -41,9 +41,10 @@ def mixed_chunking(text: str) -> list:
         
 def structure_based_chunking(dataset_path) -> dict:
     reader = read_pdf_data(dataset_path)
-    pattern = re.compile(r"^(\d+\.\d+)\s+")
+    law_pattern = re.compile(r"^(\d+\.\d+)\s+")
     laws = {}
     current_law = None
+    title_pattern = re.compile(r"^(\d+\.\d+\.+\d)\s+")
 
     for page_number, page in enumerate(reader.pages):
         text = page.extract_text()
@@ -53,10 +54,16 @@ def structure_based_chunking(dataset_path) -> dict:
                 line = line.replace("\xa0"," ").strip()
                 if not line:
                     continue
-                match = pattern.match(line)
+                match = law_pattern.match(line)
                 if match:
-                    current_law = match.group(1)
-                    laws[current_law] = line
+                    current_law = float(match.group(1))
+                    law_title = line[match.end():].strip()
+                    laws[current_law] = {
+                        "title": law_title,
+                        "law": line
+                    }
                 elif current_law is not None:
-                    laws[current_law] += " " + line
+                    laws[current_law]['law'] += " " + line
     return laws
+
+print(structure_based_chunking(Path("MCC-Laws/Laws-of-Cricket-2017-Code-4th-Edition-(2026).pdf")))
