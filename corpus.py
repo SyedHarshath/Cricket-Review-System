@@ -1,19 +1,18 @@
 from pathlib import Path
 from read_data import read_pdf_data
-from chunking import chunking_of_pages
+from chunking import structure_based_chunking
 
 def corpus_metadata(dataset_path: Path):
-    dataset_path = Path("MCC-Laws/Laws-of-Cricket-2017-Code-4th-Edition-(2026).pdf")
-    pages = read_pdf_data(dataset_path=dataset_path)
-    pages_chunk = chunking_of_pages(pages=pages)
+    reader = read_pdf_data(dataset_path=dataset_path)
+    laws = structure_based_chunking(reader=reader)
     corpus = []
     metadata = []
-    for page_index, page_chunks in enumerate(pages_chunk):
-        for chunk_index, chunk in enumerate(page_chunks):
-            corpus.append(chunk)
+    for law, laws_chunks in laws.items():
+            corpus.append(laws_chunks['law'])
             metadata.append({
-                'page': page_index+1,
-                'chunk_id': chunk_index,
-                'content': chunk
+                'law': law,
+                'title': laws_chunks['title'],
+                'chunk_id': laws_chunks['chunk_id'],
+                'content': laws_chunks['law']
             })
     return corpus, metadata
