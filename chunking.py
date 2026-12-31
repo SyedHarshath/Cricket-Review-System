@@ -1,3 +1,8 @@
+import re
+from read_data import read_pdf_data
+from pathlib import Path
+from pprint import pprint
+
 def fixed_size_chunking(text: str, chunk_size: int) -> list:
     chunks = []
     text_words = text.split()
@@ -34,8 +39,24 @@ def mixed_chunking(text: str) -> list:
         new_chunks.append(chunk_buffer)
     return new_chunks
         
-def chunking_of_pages(pages: list) -> list:
-    pages_chunk = []
-    for i in range(len(pages)):
-        pages_chunk.append(fixed_size_chunking_with_overlap(pages[i], 50, 0.20))
-    return pages_chunk
+def structure_based_chunking(dataset_path) -> dict:
+    reader = read_pdf_data(dataset_path)
+    pattern = re.compile(r"^(\d+\.\d+)\s+")
+    laws = {}
+    current_law = None
+
+    for page_number, page in enumerate(reader.pages):
+        text = page.extract_text()
+        if not text:
+            continue
+        for line in text.splitlines():
+                line = line.replace("\xa0"," ").strip()
+                if not line:
+                    continue
+                match = pattern.match(line)
+                if match:
+                    current_law = match.group(1)
+                    laws[current_law] = line
+                elif current_law is not None:
+                    laws[current_law] += " " + line
+    return laws
