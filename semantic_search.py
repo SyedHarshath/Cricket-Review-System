@@ -32,8 +32,7 @@ def semantic_search_retriever(corpus: list, metadata: list, query: str, top_k: i
         retriever_results.append({
             'rank': rank,
             'score': round(score.item(), 4),
-            'page': result['page'],
-            'chunk_id': result['chunk'],
+            # 'chunk_id': result['chunk_id'],
             'content': corpus[rank]
         })
     return retriever_results
