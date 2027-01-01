@@ -17,7 +17,7 @@ def embedding_corpus(corpus: list) -> list:
 def embedding_query(query: str) -> list:
     embedded_query = model.encode(
         query,
-        # convert_to_tensor=True,
+        convert_to_tensor=True,
         show_progress_bar=True,
         batch_size=32
     )
