@@ -12,8 +12,8 @@ result = collection.get()
 corpus = result['documents']
 metadata = result['metadatas']
 
-# query = "What is the exact length of a cricket pitch between the two sets of stumps?"
-query = "What happens if a bowler bowls a no-ball?"
+query = "What is the exact length of a cricket pitch between the two sets of stumps?"
+# query = "What happens if a bowler bowls a no-ball?"
 retrieval_results = hybrid_search_results(corpus=corpus, metadata=metadata, query=query)
 
 print(retrieval_results)
